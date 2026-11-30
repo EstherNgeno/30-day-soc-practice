@@ -17,7 +17,7 @@ Each day's notes and artifacts will live in their own folder (for example `day-0
 | Day | Topic | Status |
 |-----|-------|--------|
 | 01  | [SOC fundamentals & Windows logon triage](day-01/README.md) | ✅     |
-| 02  | [Networking & suspicious traffic analysis](day-02/README.md) | 🟡 Wireshark redo pending |
+| 02  | [Networking & suspicious traffic analysis](day-02/README.md) | ✅     |
 | 03  | [Home lab refresh: architecture & log pipeline](day-03/README.md) | ✅     |
 | 04  | [Sysmon & Windows events: process analysis](day-04/README.md) | ✅     |
 | 05  | [Wireshark & Nmap with my own lab captures](day-05/README.md) | ✅     |

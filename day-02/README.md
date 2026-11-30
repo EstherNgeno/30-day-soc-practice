@@ -143,7 +143,16 @@ Time (UTC)     Proto  Source              Destination           Result / Flags  
 - You can see TCP flags in the **Info** column (`[SYN]`, `[SYN, ACK]`, `[ACK]`) or under *Transmission Control Protocol → Flags*.
 - HTTP uses port **80** and HTTPS uses port **443**.
 
-**Status:** redo in progress. I still have to identify the handshake flags, the destination ports, and whether the HTTP page content is readable in plain text.
+**Redo results (completed on Day 5)**
+| Question | Answer |
+|---|---|
+| DNS server my laptop asked | `192.168.0.1` (my home router), a **private** IP. Source = who asks, destination = who is asked |
+| IP that `example.com` resolved to | `104.20.23.154`, a **public** IP, read from the DNS response's *Answers* section |
+| Handshake flags | `SYN` (0x002) → `SYN, ACK` (0x012) → `ACK` (0x010). `PSH, ACK` (0x018) afterwards is data, not part of the handshake |
+| Destination ports | `neverssl.com` → **80** (HTTP), `example.com` → **443** (HTTPS). Port 53 is only the DNS lookup that comes first |
+| Is HTTP readable? | **Yes.** Unencrypted protocols can be read in full with *Follow → TCP Stream*. Confirmed on Day 5 by reading a complete cleartext FTP login, password included. HTTPS content is encrypted |
+
+Tip: modern browsers auto-upgrade to HTTPS or load pages from cache, so `curl.exe http://neverssl.com` is a reliable way to generate plain HTTP for a capture.
 
 ---
 
@@ -170,7 +179,7 @@ Time (UTC)     Proto  Source              Destination           Result / Flags  
 | Section | Score |
 |---|---|
 | Investigation | 49 / 100 |
-| Wireshark practical | 1 / 5 (redo in progress) |
+| Wireshark practical | 1 / 5 first attempt; redo completed on Day 5 |
 | Quiz | 3.5 / 5 |
 
 **Skills practised:** firewall and DNS log analysis · identifying beaconing, port scans and exfiltration · building an attack timeline · ATT&CK mapping · packet capture with Wireshark · SOC reporting
