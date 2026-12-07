@@ -22,3 +22,4 @@ Each day's notes and artifacts will live in their own folder (for example `day-0
 | 04  | [Sysmon & Windows events: process analysis](day-04/README.md) | ✅     |
 | 05  | [Wireshark & Nmap with my own lab captures](day-05/README.md) | ✅     |
 | 06  | [Wazuh detection rules: reading & writing](day-06/README.md) | ✅     |
+| 07  | [Attack then investigate: purple-team replay of Phase 10](day-07/README.md) | ✅     |
